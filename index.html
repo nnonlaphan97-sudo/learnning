@@ -3,7 +3,7 @@
  <meta charset="utf-8"/>
  <meta content="width=device-width,initial-scale=1" name="viewport"/>
  <title>
-  IT Career Academy V5.3
+  IT Career Academy V6.0
  </title>
  <style>
 
@@ -103,7 +103,7 @@ main { padding:18px 16px 90px; }
 #stats progress { display:block; height:7px; margin:8px 0; }
 #stats small { font-size:12px; }
 #stats .pill { font-size:12px; padding:2px 9px; }
-#nav { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0 24px; }
+#nav { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin:12px 0 24px; }
 #nav button { margin:0; font-size:14px; padding:9px 5px; }
 article,.card { border-radius:12px; padding:20px; box-shadow:none; }
 article article { background:white; border:0; border-top:1px solid #e7e2f0; padding:16px 0; }
@@ -691,4 +691,311 @@ tutorHome();
     update();
 })();
 </script>
+<script>
+(function(){
+const jpData = [
+  [
+    "N5",
+    "です・は",
+    "คำนาม + です เป็นประโยคสุภาพ は อ่านว่า wa เมื่อเป็นคำช่วยหัวเรื่อง",
+    "私は学生です。",
+    "わたしはがくせいです",
+    "ฉันเป็นนักเรียน",
+    "学生",
+    "がくせい",
+    "นักเรียน"
+  ],
+  [
+    "N5",
+    "を・ます",
+    "ใช้ を ระบุกรรม และ ます เป็นรูปกริยาสุภาพ",
+    "水を飲みます。",
+    "みずをのみます",
+    "ดื่มน้ำ",
+    "水",
+    "みず",
+    "น้ำ"
+  ],
+  [
+    "N5",
+    "に・へ",
+    "に และ へ ใช้บอกจุดหมายกับกริยาเคลื่อนที่",
+    "学校へ行きます。",
+    "がっこうへいきます",
+    "ไปโรงเรียน",
+    "学校",
+    "がっこう",
+    "โรงเรียน"
+  ],
+  [
+    "N5",
+    "てください",
+    "กริยารูป て + ください ใช้ขอร้อง",
+    "待ってください。",
+    "まってください",
+    "กรุณารอ",
+    "待つ",
+    "まつ",
+    "รอ"
+  ],
+  [
+    "N5",
+    "ありません",
+    "รูปปฏิเสธสุภาพของ ある ใช้กับสิ่งไม่มีชีวิต",
+    "時間がありません。",
+    "じかんがありません",
+    "ไม่มีเวลา",
+    "時間",
+    "じかん",
+    "เวลา"
+  ],
+  [
+    "N4",
+    "たことがある",
+    "กริยารูป た + ことがある บอกประสบการณ์",
+    "日本へ行ったことがあります。",
+    "にほんへいったことがあります",
+    "เคยไปญี่ปุ่น",
+    "経験",
+    "けいけん",
+    "ประสบการณ์"
+  ],
+  [
+    "N4",
+    "ながら",
+    "ตัด ます แล้วเติม ながら บอกการทำสองอย่างพร้อมกัน",
+    "音楽を聞きながら勉強します。",
+    "おんがくをききながらべんきょうします",
+    "เรียนไปฟังเพลงไป",
+    "音楽",
+    "おんがく",
+    "ดนตรี"
+  ],
+  [
+    "N4",
+    "なければならない",
+    "รูปปฏิเสธตัด ない เติม なければならない แสดงหน้าที่",
+    "薬を飲まなければなりません。",
+    "くすりをのまなければなりません",
+    "ต้องกินยา",
+    "薬",
+    "くすり",
+    "ยา"
+  ],
+  [
+    "N4",
+    "そうだ (ลักษณะ)",
+    "กริยาตัด ます หรือคุณศัพท์ตามรูปที่กำหนด + そう บอกสิ่งที่ดูเหมือนจะเกิด",
+    "雨が降りそうです。",
+    "あめがふりそうです",
+    "ดูเหมือนฝนจะตก",
+    "雨",
+    "あめ",
+    "ฝน"
+  ],
+  [
+    "N4",
+    "てしまう",
+    "รูป て + しまう บอกการทำจนเสร็จหรือความเสียดายตามบริบท",
+    "財布を忘れてしまいました。",
+    "さいふをわすれてしまいました",
+    "เผลอลืมกระเป๋าสตางค์",
+    "財布",
+    "さいふ",
+    "กระเป๋าสตางค์"
+  ],
+  [
+    "N3",
+    "ようにする",
+    "กริยารูปพจนานุกรมหรือรูป ない + ようにする พยายามทำเป็นนิสัย",
+    "毎日歩くようにしています。",
+    "まいにちあるくようにしています",
+    "พยายามเดินทุกวัน",
+    "習慣",
+    "しゅうかん",
+    "นิสัย"
+  ],
+  [
+    "N3",
+    "わけではない",
+    "ปฏิเสธข้อสรุป ไม่ได้หมายความว่าเป็นเช่นนั้น",
+    "嫌いなわけではない。",
+    "きらいなわけではない",
+    "ไม่ได้หมายความว่าไม่ชอบ",
+    "理由",
+    "りゆう",
+    "เหตุผล"
+  ],
+  [
+    "N3",
+    "おかげで",
+    "บอกสาเหตุที่ให้ผลดี",
+    "先生のおかげで合格した。",
+    "せんせいのおかげでごうかくした",
+    "สอบผ่านเพราะคุณครูช่วย",
+    "合格",
+    "ごうかく",
+    "สอบผ่าน"
+  ],
+  [
+    "N3",
+    "に比べて",
+    "คำนาม + に比べて ใช้เปรียบเทียบ",
+    "去年に比べて暑い。",
+    "きょねんにくらべてあつい",
+    "ร้อนกว่าปีที่แล้ว",
+    "去年",
+    "きょねん",
+    "ปีที่แล้ว"
+  ],
+  [
+    "N3",
+    "ばかり",
+    "รูป た + ばかり บอกว่าเพิ่งทำเสร็จตามความรู้สึกผู้พูด",
+    "今帰ったばかりです。",
+    "いまかえったばかりです",
+    "เพิ่งกลับมา",
+    "帰る",
+    "かえる",
+    "กลับ"
+  ],
+  [
+    "N2",
+    "に伴って",
+    "คำนามหรือกริยารูปพจนานุกรม + に伴って บอกการเปลี่ยนแปลงควบคู่กัน",
+    "人口の増加に伴って問題が増える。",
+    "じんこうのぞうかにともなってもんだいがふえる",
+    "ปัญหาเพิ่มขึ้นตามการเพิ่มของประชากร",
+    "増加",
+    "ぞうか",
+    "การเพิ่มขึ้น"
+  ],
+  [
+    "N2",
+    "にもかかわらず",
+    "แม้มีเงื่อนไขหนึ่ง แต่ผลขัดกับที่คาด",
+    "雨にもかかわらず出かけた。",
+    "あめにもかかわらずでかけた",
+    "แม้ฝนตกก็ออกไป",
+    "条件",
+    "じょうけん",
+    "เงื่อนไข"
+  ],
+  [
+    "N2",
+    "ざるを得ない",
+    "กริยารูป ない ตัด ない เติม ざるを得ない (する → せざる) จำเป็นต้องทำ",
+    "計画を変更せざるを得ない。",
+    "けいかくをへんこうせざるをえない",
+    "จำเป็นต้องเปลี่ยนแผน",
+    "変更",
+    "へんこう",
+    "การเปลี่ยนแปลง"
+  ],
+  [
+    "N2",
+    "に限らず",
+    "ไม่จำกัดเฉพาะสิ่งที่กล่าว",
+    "学生に限らず誰でも参加できる。",
+    "がくせいにかぎらずだれでもさんかできる",
+    "ไม่จำกัดเฉพาะนักเรียน ทุกคนเข้าร่วมได้",
+    "参加",
+    "さんか",
+    "เข้าร่วม"
+  ],
+  [
+    "N2",
+    "かねない",
+    "กริยาตัด ます + かねない มีโอกาสเกิดผลเสีย",
+    "事故が起こりかねない。",
+    "じこがおこりかねない",
+    "อาจเกิดอุบัติเหตุได้",
+    "事故",
+    "じこ",
+    "อุบัติเหตุ"
+  ],
+  [
+    "N1",
+    "いかんによって",
+    "คำนาม (の) + いかんによって ขึ้นอยู่กับลักษณะหรือผลของสิ่งนั้น",
+    "結果いかんによって対応を変える。",
+    "けっかいかんによってたいおうをかえる",
+    "เปลี่ยนวิธีรับมือตามผลลัพธ์",
+    "対応",
+    "たいおう",
+    "การรับมือ"
+  ],
+  [
+    "N1",
+    "を余儀なくされる",
+    "คำนาม + を余儀なくされる ถูกสถานการณ์บังคับให้ทำ",
+    "中止を余儀なくされた。",
+    "ちゅうしをよぎなくされた",
+    "ถูกบังคับให้ยกเลิก",
+    "中止",
+    "ちゅうし",
+    "ยกเลิก"
+  ],
+  [
+    "N1",
+    "に堪えない",
+    "แสดงอารมณ์อย่างยิ่ง หรือทนไม่ได้ตามคำนามหรือกริยาที่ใช้",
+    "感謝に堪えない。",
+    "かんしゃにたえない",
+    "รู้สึกขอบคุณอย่างยิ่ง",
+    "感謝",
+    "かんしゃ",
+    "ความขอบคุณ"
+  ],
+  [
+    "N1",
+    "とあって",
+    "เพราะเป็นสถานการณ์พิเศษจึงเกิดผลตามมา",
+    "連休とあって駅は混雑している。",
+    "れんきゅうとあってえきはこんざつしている",
+    "เพราะเป็นวันหยุดยาวสถานีจึงแออัด",
+    "混雑",
+    "こんざつ",
+    "ความแออัด"
+  ],
+  [
+    "N1",
+    "までもない",
+    "กริยารูปพจนานุกรม + までもない ไม่จำเป็นต้องถึงขั้นทำ",
+    "言うまでもない。",
+    "いうまでもない",
+    "ไม่จำเป็นต้องพูดก็รู้",
+    "判断",
+    "はんだん",
+    "การตัดสินใจ"
+  ]
+];
+const key='academy-japanese-v1';
+let progress={};try{progress=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){}
+function saveJP(){try{localStorage.setItem(key,JSON.stringify(progress))}catch(e){}}
+function speakJP(t){if(!('speechSynthesis' in window)){alert('อุปกรณ์ไม่รองรับเสียง');return;}const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u);}
+function button(label,fn){const b=document.createElement('button');b.className='alt';b.textContent=label;b.onclick=fn;return b;}
+function hub(){show('<article><h2>ภาษาญี่ปุ่น JLPT</h2><p>เรียนตามระดับ N5 → N1 • หลักสูตรเริ่มต้น 25 บท • เลือกเรียนได้อิสระ</p><div id="jpLevels"></div></article>');const el=$('jpLevels');for(const l of ['N5','N4','N3','N2','N1']){const ids=jpData.map((r,i)=>r[0]===l?i:-1).filter(i=>i>=0);el.append(button(l+' · '+ids.filter(i=>progress[i]?.done).length+'/'+ids.length,()=>level(l)));}el.append(button('ทบทวนข้อผิด',()=>review()),button('ทบทวนข้อสอบผิด',()=>examReview()));el.append(button('ฮิรางานะ / คาตาคานะ',kana));}
+function level(l){show('<article><h2>'+l+'</h2><div id="jpList"></div></article>');const el=$('jpList');el.append(button('กลับระดับ',hub),button('ข้อสอบ 10 ชุด',()=>examMenu(l)));jpData.forEach((r,i)=>{if(r[0]===l)el.append(button((progress[i]?.done?'✓ ':'')+r[1],()=>study(i)));});}
+function study(i){const [l,g,ex,jp,reading,th,w,wr,wt]=jpData[i];show(`<article><small>${l}</small><h2>${g}</h2><h3>1. ไวยากรณ์</h3><p>${ex}</p><h3>2. ตัวอย่าง</h3><p lang="ja" style="font-size:1.4em">${jp}</p><details><summary>คำอ่านฮิรางานะ</summary>${reading}</details><details><summary>คำแปลไทย</summary>${th}</details><div id="jpAudio"></div><h3>3. คำศัพท์และคันจิ</h3><p>${w}</p><details><summary>คำอ่าน</summary>${wr}</details><details><summary>ความหมาย</summary>${wt}</details><h3>4. ฝึกจำและอ่าน</h3><p>อ่านประโยคออกเสียง แล้วลองแปลโดยไม่ดูตัวอย่าง</p><div id="jpQuiz"></div><p id="jpFeedback" role="status"></p><div id="jpBack"></div></article>`);$('jpAudio').append(button('ฟังประโยค',()=>speakJP(jp)),button('ฟังคำศัพท์',()=>speakJP(w)));$('jpBack').append(button('กลับสารบัญ '+l,()=>level(l)));quiz(i,0);}
+function quiz(i,n){const r=jpData[i],el=$('jpQuiz');el.replaceChildren();const fields=[[6,8,'คำศัพท์นี้แปลว่าอะไร'],[6,7,'คำศัพท์นี้อ่านว่าอะไร'],[3,5,'ประโยคนี้แปลว่าอะไร']];const [a,b,q]=fields[n];const p=document.createElement('p');p.textContent=q+' : '+r[a];el.append(p);const options=[r[b],...jpData.filter((x,k)=>k!==i&&x[0]===r[0]&&x[b]!==r[b]).slice(0,3).map(x=>x[b])];options.sort(()=>Math.random()-.5);options.forEach(o=>el.append(button(o,()=>{const st=progress[i]||(progress[i]={});if(o!==r[b]){st.missed=true;saveJP();$('jpFeedback').textContent='ยังไม่ถูก ลองอีกครั้ง • คำใบ้: '+r[2];return;}$('jpFeedback').textContent='ถูกต้อง: '+r[b]+' • '+r[2];el.replaceChildren(button(n===2?'จบบทเรียน':'ข้อต่อไป',()=>{if(n===2){st.done=true;st.missed=false;saveJP();level(r[0]);}else quiz(i,n+1);}));})));}
+function review(){show('<article><h2>ทบทวนข้อผิด</h2><div id="jpReview"></div></article>');const el=$('jpReview');el.append(button('กลับ',hub));let count=0;jpData.forEach((r,i)=>{if(progress[i]?.missed){count++;el.append(button(r[0]+' '+r[1],()=>study(i)));}});if(!count)el.append('ยังไม่มีบทที่ต้องทบทวน');}
+function kana(){show('<article><h2>ตัวอักษรพื้นฐาน</h2><p>แตะตัวอักษรเพื่อฟังเสียง (46 เสียงพื้นฐาน)</p><div id="jpKana"></div></article>');const el=$('jpKana');el.append(button('กลับ',hub));const h='あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん';const k='アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';const rom='a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n'.split(' ');Array.from(h).forEach((c,i)=>el.append(button(c+' / '+k[i]+' · '+rom[i],()=>speakJP(c))));}
+
+const examKey='academy-jp-exams-v6';
+let examState={scores:{},wrong:{}};try{examState=JSON.parse(localStorage.getItem(examKey))||examState}catch(e){}
+let session=null,timer=null;
+function persistExam(){try{localStorage.setItem(examKey,JSON.stringify(examState))}catch(e){alert('ไม่สามารถบันทึกคะแนนในเครื่องได้')}}
+function shuffle(a,seed){a=[...a];for(let i=a.length-1;i>0;i--){seed=(seed*1664525+1013904223)>>>0;let j=seed%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function questions(l,set){const rows=jpData.filter(r=>r[0]===l);const out=[];for(let i=0;i<rows.length;i++){const r=rows[i];for(let k=0;k<4;k++){const f=[[6,7,'読み方はどれですか。','เลือกคำอ่าน'],[6,8,'意味はどれですか。','เลือกความหมาย'],[3,5,'文の意味はどれですか。','เลือกความหมายประโยค'],[3,5,'何と言っていますか。','ฟังแล้วเลือกความหมาย']][k];const wrong=shuffle([...new Set(rows.filter(x=>x!==r).map(x=>x[f[1]]).filter(x=>x!==r[f[1]]))],set*91+i*17+k).slice(0,3);out.push({id:l+'-'+i+'-'+k,kind:k,command:f[2],help:f[3],prompt:r[f[0]],reading:k<2?r[7]:r[4],translation:k<2?r[8]:r[5],answer:r[f[1]],options:shuffle([r[f[1]],...wrong],set*71+i*13+k),explanation:r[2]});}}return shuffle(out,set*139+Number(l[1])).slice(0,12)}
+function examMenu(l){show(`<article><h2>${l} · แบบฝึกจำลอง 10 ชุด</h2><p>ชุดละ 12 ข้อ จากคลังบทเรียนเดิม มีข้อซ้ำระหว่างชุด ไม่ใช่ข้อสอบเต็มรูปแบบ JLPT</p><label>รูปแบบ<select id="jpMode"><option value="practice">ฝึกฝน — เปิดตัวช่วยได้</option><option value="exam">สอบจำลอง — 15 นาที ไม่เปิดตัวช่วย</option></select></label><div id="jpSets"></div></article>`);const el=$('jpSets');for(let n=1;n<=10;n++)el.append(button('ชุด '+n+' · '+(examState.scores[l+'-'+n]??'ยังไม่ทำ'),()=>startExam(l,n,$('jpMode').value)));el.append(button('กลับ',()=>level(l)));}
+function startExam(l,n,mode,custom){clearInterval(timer);session={l,n,mode,qs:custom||questions(l,n),answers:{},pos:0,deadline:Date.now()+900000,helps:0};renderExam();if(mode==='exam')timer=setInterval(()=>{if(!$('jpClock')){clearInterval(timer);return}let s=Math.max(0,Math.ceil((session.deadline-Date.now())/1000));$('jpClock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s)gradeExam()},250)}
+function renderExam(){const s=session,q=s.qs[s.pos];show(`<article><small>${s.l} · ชุด ${s.n} · ${s.pos+1}/${s.qs.length}</small><p id="jpClock"></p><progress max="${s.qs.length}" value="${Object.keys(s.answers).length}"></progress><h3>${esc(q.command)}</h3><p lang="ja" style="font-size:1.4em">${q.kind===3?'🔊 聴解':esc(q.prompt)}</p><div id="jpAssist"></div><div id="jpOptions"></div><div id="jpMove"></div></article>`);const a=$('jpAssist');if(q.kind===3)a.append(button('ฟังเสียง',()=>speakJP(q.prompt)));if(s.mode==='practice'){for(const [name,value] of [['คำแปลคำสั่ง',q.help],['คำอ่าน',q.reading],['คำแปล',q.translation]]){const d=document.createElement('details');d.innerHTML='<summary>'+name+'</summary><p>'+esc(value)+'</p>';d.ontoggle=()=>{if(d.open)s.helps++};a.append(d)}}const o=$('jpOptions');q.options.forEach((v,i)=>{const label=document.createElement('label');const r=document.createElement('input');r.type='radio';r.name='jpAnswer';r.checked=s.answers[s.pos]===v;r.onchange=()=>s.answers[s.pos]=v;label.append(r,document.createTextNode((i+1)+'. '+v));o.append(label)});const m=$('jpMove');if(s.pos>0)m.append(button('ก่อนหน้า',()=>{s.pos--;renderExam()}));if(s.pos<s.qs.length-1)m.append(button('ถัดไป',()=>{s.pos++;renderExam()}));m.append(button('ส่งข้อสอบ',()=>{if(Object.keys(s.answers).length===s.qs.length||confirm('ยังตอบไม่ครบ ส่งข้อสอบหรือไม่?'))gradeExam()}));}
+function gradeExam(){clearInterval(timer);const s=session;let count=0;s.qs.forEach((q,i)=>{if(s.answers[i]===q.answer){count++;delete examState.wrong[q.id]}else examState.wrong[q.id]=q});if(s.n>0)examState.scores[s.l+'-'+s.n]=count+'/'+s.qs.length;persistExam();show(`<article><h2>ผลคะแนน ${count}/${s.qs.length}</h2><p>ใช้ตัวช่วย ${s.helps} ครั้ง · คะแนนดิบ ไม่ใช่คะแนน JLPT</p><div id="jpResults"></div></article>`);const el=$('jpResults');s.qs.forEach((q,i)=>{const d=document.createElement('details');d.innerHTML=`<summary>${s.answers[i]===q.answer?'✓':'✗'} ข้อ ${i+1}</summary><p>${esc(q.prompt)}</p><p>คำอ่าน: ${esc(q.reading)}</p><p>คำแปล: ${esc(q.translation)}</p><p>คำตอบของคุณ: ${esc(s.answers[i]||'ไม่ได้ตอบ')}</p><p>เฉลย: ${esc(q.answer)}</p><p>${esc(q.explanation)}</p>`;el.append(d)});el.append(button('กลับคลังข้อสอบ',()=>examMenu(s.l)),button('ทบทวนข้อผิด',examReview));}
+function examReview(){const qs=Object.values(examState.wrong);show('<article><h2>ข้อสอบที่ตอบผิด</h2><div id="jpWrong"></div></article>');const el=$('jpWrong');el.append(button('กลับ',hub));for(const l of ['N5','N4','N3','N2','N1']){const q=qs.filter(x=>x.id.startsWith(l+'-'));if(q.length)el.append(button(l+' · '+q.length+' ข้อ',()=>startExam(l,0,'practice',q)))}if(!qs.length)el.append('ยังไม่มีข้อผิด');}
+
+$('nav').append(button('ภาษาญี่ปุ่น',hub));
+})();
+</script>
+
 </html>
