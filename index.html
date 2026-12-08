@@ -3,7 +3,7 @@
  <meta charset="utf-8"/>
  <meta content="width=device-width,initial-scale=1" name="viewport"/>
  <title>
-  IT Career Academy V5
+  IT Career Academy V5.3
  </title>
  <style>
 
@@ -91,9 +91,71 @@ input[type="radio"] { width: auto; margin: 0 10px 0 0; }
 button { min-height: 44px; }
 textarea { resize: vertical; }
 
+
+/* V5.2: quiet reading layout */
+body { background:#faf9fc; color:#302d3b; font-size:17px; line-height:1.85; }
+header { background:#f0ebf8; padding:18px 20px; }
+header h1 { font-size:22px; }
+main, header>div { max-width:760px; }
+main { padding:18px 16px 90px; }
+#stats { padding:10px 0; background:transparent; border:0; margin:0; }
+#stats h2 { display:inline; font-size:15px; margin-left:10px; }
+#stats progress { display:block; height:7px; margin:8px 0; }
+#stats small { font-size:12px; }
+#stats .pill { font-size:12px; padding:2px 9px; }
+#nav { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0 24px; }
+#nav button { margin:0; font-size:14px; padding:9px 5px; }
+article,.card { border-radius:12px; padding:20px; box-shadow:none; }
+article article { background:white; border:0; border-top:1px solid #e7e2f0; padding:16px 0; }
+h2 { font-size:24px; } h3 { font-size:19px; margin-top:1.5em; }
+p,li { overflow-wrap:anywhere; } p { margin:0.7em 0 1em; }
+button { border-radius:9px; } .grid { grid-template-columns:1fr; }
+.tutor-hero { background:white; } .tutor-panel { border-left:1px solid #e7e2f0; }
+.reading-step { background:white; border:1px solid #e7e2f0; padding:14px 18px; margin:12px 0; }
+.reading-step > summary { font-weight:650; color:#493b72; padding:4px 0; }
+#questions section { border-bottom:1px solid #e7e2f0; padding:12px 0; }
+#questions label { background:white; } #questions label:has(input:checked) { background:#eee8fa; border-color:#8270bf; }
+.tool-list button { display:block; width:100%; text-align:left; margin:8px 0; }
+@media(max-width:480px) { main { padding:12px 14px 70px; } article,.card { padding:16px; } .reading-step { padding:12px; } h2 { font-size:22px; } }
+
+
+
+/* V5.3: accessible night reading palette */
+.theme-control { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+.theme-control button { margin:0; font-size:14px; padding:8px 12px; }
+html[data-theme="dark"] { color-scheme:dark; background:#191923; }
+html[data-theme="dark"] body { background:#191923; color:#e8e4ef; }
+html[data-theme="dark"] header { background:#242333; }
+html[data-theme="dark"] article, html[data-theme="dark"] .card, html[data-theme="dark"] .tutor-hero, html[data-theme="dark"] .reading-step { background:#242430; border-color:#424052; }
+html[data-theme="dark"] #stats { background:transparent; }
+html[data-theme="dark"] article article { background:#242430; border-color:#424052; }
+html[data-theme="dark"] small, html[data-theme="dark"] footer { color:#bcb6ca; }
+html[data-theme="dark"] button { background:#bba8e8; color:#211832; }
+html[data-theme="dark"] button.alt { background:#363047; color:#e4d9fa; }
+html[data-theme="dark"] input, html[data-theme="dark"] textarea, html[data-theme="dark"] select { background:#1d1d29; color:#eeeaf4; border-color:#555166; }
+html[data-theme="dark"] input::placeholder, html[data-theme="dark"] textarea::placeholder { color:#aaa4b7; }
+html[data-theme="dark"] pre, html[data-theme="dark"] details { background:#2e2b3d; color:#e8e4ef; }
+html[data-theme="dark"] .reading-step > summary { color:#d6c6f6; }
+html[data-theme="dark"] .pill { background:#294239; color:#c0ead6; }
+html[data-theme="dark"] .ok { color:#9cdec0; }
+html[data-theme="dark"] .bad { color:#ffb2be; }
+html[data-theme="dark"] #questions section, html[data-theme="dark"] #questions label { border-color:#484457; }
+html[data-theme="dark"] #questions label { background:#242430; }
+html[data-theme="dark"] #questions label:has(input:checked) { background:#413653; border-color:#bba8e8; }
+html[data-theme="dark"] a { color:#cdb9ff; }
+html[data-theme="dark"] progress { accent-color:#bba8e8; }
 </style>
+<script>
+(function () {
+    let saved;
+    try { saved = localStorage.getItem('academy-reading-theme'); } catch (_) {}
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : (media.matches ? 'dark' : 'light');
+})();
+</script>
  <header>
   <div>
+   <div class="theme-control"><small>โหมดการอ่าน</small><button type="button" class="alt" id="reading-theme-toggle" aria-label="สลับโหมดมืด" aria-pressed="false">☾ โหมดมืด</button></div>
    <small>
     🌱 PERSONAL TUTOR · ENGLISH FOR IT
    </small>
@@ -570,5 +632,63 @@ tutorButton.textContent='ห้องเรียนส่วนตัว';tutor
 $('nav').prepend(tutorButton);
 tutorHome();
 
+</script>
+<script>
+
+// V5.2 navigation: retain every original destination in a simpler menu.
+function simpleTools() {
+    show('<article class="tool-list"><h2>ห้องฝึกและเครื่องมือ</h2><p>เลือกเฉพาะสิ่งที่ต้องการฝึก</p></article>');
+    const tools = [['QA Lab — ทดสอบระบบ',lab],['Workshop — เขียนเอกสาร',workshop],['SQL / API',tech],['Application Support',support],['ภาษาอังกฤษ',englishHub],['คลังข้อสอบและภารกิจ',practiceHub],['ทบทวนข้อผิด',()=>practice(-1)],['สมุดจด / สำรองข้อมูล',notes]];
+    tools.forEach(([name, action])=>{
+        const b=document.createElement('button'); b.className='alt'; b.textContent=name; b.onclick=action;
+        $('view').firstElementChild.append(b);
+    });
+}
+const originalShow = show;
+show = function(html) { originalShow(html); window.scrollTo(0,0); };
+$('nav').replaceChildren();
+[['เรียนต่อ',tutorHome],['สารบัญ',home],['ห้องฝึก',simpleTools]].forEach(([name,action])=>{
+    const b=document.createElement('button'); b.className='alt'; b.textContent=name; b.onclick=action; $('nav').append(b);
+});
+const fullLesson = lesson;
+lesson = function(i,j) {
+    fullLesson(i,j);
+    if (!$('reflection')) return;
+    const view=$('view');
+    const panel=view.querySelector('.tutor-panel');
+    const main=Array.from(view.children).find(el=>el.tagName==='ARTICLE' && el!==panel);
+    if (!panel || !main) return;
+    const assessment=Array.from(view.children).find(el=>el.tagName==='BUTTON' && el.textContent.includes('25'));
+    const back=Array.from(view.children).find(el=>el.tagName==='BUTTON' && el!==assessment);
+    const deep=main.querySelector('article');
+    const title=document.createElement('h2'); title.textContent=weeks[i][1][j].split('|')[0];
+    const subtitle=document.createElement('p'); subtitle.textContent='สัปดาห์ '+(i+1)+' · วันที่ '+(j+1)+' — เปิดอ่านทีละส่วน';
+    const wrap=(label,node,open=false)=>{const d=document.createElement('details');d.className='reading-step';d.open=open;const h=document.createElement('summary');h.textContent=label;d.append(h,node);return d;};
+    // Move existing nodes, not copies, so all input values and handlers survive.
+    if(back) view.prepend(back);
+    view.append(title,subtitle,wrap('1. ครูสอนและตัวอย่าง',panel,true));
+    if(deep) view.append(wrap('2. ฝึกปฏิบัติและภาษาอังกฤษ',deep));
+    view.append(wrap('3. เนื้อหาหลักและบันทึกผลการเรียน',main));
+    if(assessment) { const box=document.createElement('div');box.className='card';const p=document.createElement('p');p.textContent='4. ทำแบบประเมินและภารกิจ แล้วกลับมาบันทึกผลในส่วนที่ 3';box.append(p,assessment);view.append(box); }
+};
+tutorHome();
+
+</script>
+<script>
+(function () {
+    const button = document.getElementById('reading-theme-toggle');
+    function update() {
+        const dark = document.documentElement.dataset.theme === 'dark';
+        button.textContent = dark ? '☀ โหมดสว่าง' : '☾ โหมดมืด';
+        button.setAttribute('aria-pressed', String(dark));
+    }
+    button.addEventListener('click', function () {
+        const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        try { localStorage.setItem('academy-reading-theme', theme); } catch (_) {}
+        update();
+    });
+    update();
+})();
 </script>
 </html>
